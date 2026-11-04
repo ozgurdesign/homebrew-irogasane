@@ -1,6 +1,6 @@
 cask "irogasane" do
   version "1.1"
-  sha256 "f4b5efbd031b2f921cf624ddb1dbd065a7b2e7e979571e1d1f008263b7dcea3a"
+  sha256 "a277b52752b52192db618748f0a932f7f845dcae31914bc1c2ce4472c4af3759"
 
   url "https://github.com/ozgurdesign/irogasane/releases/download/v#{version}/Irogasane-#{version}.dmg"
   name "Irogasane"
