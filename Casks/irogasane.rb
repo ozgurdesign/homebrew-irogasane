@@ -1,6 +1,6 @@
 cask "irogasane" do
-  version "1.1"
-  sha256 "a277b52752b52192db618748f0a932f7f845dcae31914bc1c2ce4472c4af3759"
+  version "1.2"
+  sha256 "02ca4c6e4efb8e98c65a835ac214b55c0ba3baa610cf4b8a1559368ec592b1bb"
 
   url "https://github.com/ozgurdesign/irogasane/releases/download/v#{version}/Irogasane-#{version}.dmg"
   name "Irogasane"
@@ -8,19 +8,17 @@ cask "irogasane" do
   homepage "https://irogasane.com/"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://irogasane.com/appcast.xml"
+    strategy :sparkle, &:short_version
   end
 
-  depends_on macos: :sequoia
+  auto_updates true
+  depends_on macos: ">= :sequoia"
 
   app "Irogasane.app"
 
-  zap trash: "~/Library/Containers/com.irogasane.app"
-
-  caveats <<~EOS
-    Irogasane is not notarized yet. The first time you open it, macOS blocks it.
-    Go to System Settings, Privacy & Security, and click Open Anyway.
-    Requires macOS 15.5 or later.
-  EOS
+  zap trash: [
+    "~/Library/Containers/com.irogasane.app",
+    "~/Library/Preferences/com.irogasane.app.plist",
+  ]
 end
